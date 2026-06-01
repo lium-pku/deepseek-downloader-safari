@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS Session Downloader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+
+    <header class="header">
+      <span class="logo">⬇</span>
+      <div class="header-copy">
+        <h1>DS Session Downloader</h1>
+        <div id="build-info" class="build-info">v-.--.- (build ----)</div>
+      </div>
+    </header>
+
+    <!-- Feature 1: Export full conversation -->
+    <section class="card">
+      <div class="card-title">
+        <span class="icon">📄</span>
+        <span>导出完整对话</span>
+      </div>
+      <p class="card-desc">将整个会话内容（含格式）导出为 Markdown 文档</p>
+      <button id="btn-export-all" class="btn btn-primary" data-action="exportConversation">
+        导出对话记录
+      </button>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Feature 2: Send preset prompt and download response -->
+    <section class="card">
+      <div class="card-title">
+        <span class="icon">✨</span>
+        <span>通过提示词整理后导出</span>
+      </div>
+      <p class="card-desc">让 DeepSeek 整理对话内容，再将回答下载为 Markdown</p>
+      <select id="prompt-select" class="select">
+        <option value="restate">重述（保留细节）</option>
+        <option value="summarize">总结</option>
+        <option value="knowledge">知识点汇总</option>
+        <option value="troubleshoot">Troubleshoot 指南</option>
+        <option value="steps">执行步骤汇总</option>
+        <option value="brainstorm">Brainstorm 总结</option>
+      </select>
+      <button id="btn-preview-prompt" class="btn btn-secondary" data-action="previewPrompt">
+        仅填入提示词预览
+      </button>
+      <button id="btn-export-prompt" class="btn btn-primary" data-action="exportWithPrompt">
+        发送提示词并导出
+      </button>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="card">
+      <div class="card-title">
+        <span class="icon">🗂</span>
+        <span>Obsidian 导出</span>
+      </div>
+      <p class="card-desc">导出到 /Users/rainandrose/KnowledgeBases/个人知识库/download，并可选择是否跳转到 Obsidian</p>
+      <label class="check-row" for="export-to-obsidian">
+        <input id="export-to-obsidian" type="checkbox" />
+        <span>导出到 Obsidian</span>
+      </label>
+      <label class="check-row check-row-secondary" for="obsidian-jump">
+        <input id="obsidian-jump" type="checkbox" />
+        <span>导出完成后跳转到 Obsidian</span>
+      </label>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Feature 3: Export last response only -->
+    <section class="card">
+      <div class="card-title">
+        <span class="icon">💬</span>
+        <span>导出最后一条回答</span>
+      </div>
+      <p class="card-desc">将 DeepSeek 最新一条回答导出为 Markdown（可作为功能 2 的兜底）</p>
+      <button id="btn-export-last" class="btn btn-secondary" data-action="exportLastResponse">
+        导出最后回答
+      </button>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="card">
+      <div class="card-title">
+        <span class="icon">🧪</span>
+        <span>诊断</span>
+      </div>
+      <p class="card-desc">导出当前页面的匹配诊断信息，便于定位 DeepSeek DOM 结构变化</p>
+      <button id="btn-diagnose" class="btn btn-secondary" data-action="debugExtraction">
+        导出诊断信息
+      </button>
+    </section>
+
+    <!-- Status / progress area -->
+    <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
