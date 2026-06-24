@@ -1193,9 +1193,27 @@
     };
   }
 
+  function getChatTitle() {
+    const candidates = [
+      document.querySelector('h1'),
+      document.querySelector('[class*="title"]'),
+      document.querySelector('[class*="chat-title"]'),
+      document.querySelector('[class*="conversation-title"]'),
+    ];
+    
+    for (const el of candidates) {
+      if (el && el.textContent?.trim()) {
+        return el.textContent.trim().slice(0, 100).replace(/[/\\:*?"<>|]/g, '_');
+      }
+    }
+    
+    return 'deepseek-chat';
+  }
+
   function makeFilename(prefix, ext = 'md') {
+    const title = getChatTitle();
     const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-    return `${prefix}-${ts}.${ext}`;
+    return `${title}-deepseek-${ts}.${ext}`;
   }
 
   // ============================================================
@@ -1367,7 +1385,7 @@
       const messages = await getAllMessages();
       if (messages.length === 0) throw new Error('消息列表为空。');
       const md = formatConversation(messages);
-      const filename = makeFilename('deepseek-conversation');
+      const filename = makeFilename();
       const result = await exportMarkdown(md, filename, destination, jumpToObsidian);
       return { messageCount: messages.length, ...result };
     },
@@ -1381,7 +1399,7 @@
 
       await sleep(500);
       const content = getLastAssistantMessage();
-      const filename = makeFilename(`deepseek-${promptKey}`);
+      const filename = makeFilename();
       return exportMarkdown(content, filename, destination, jumpToObsidian);
     },
 
@@ -1389,7 +1407,7 @@
     async exportLastResponse({ destination = 'download', jumpToObsidian = false } = {}) {
       progress('提取最后一条回答...');
       const content = getLastAssistantMessage();
-      const filename = makeFilename('deepseek-last-response');
+      const filename = makeFilename();
       return exportMarkdown(content, filename, destination, jumpToObsidian);
     },
 
